@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAWAHKU</title>
+<style>
+body{font-family:Arial,sans-serif;background:#e8f5e9;margin:0;padding:20px}
+h1{text-align:center;color:#2e7d32}
+.card{background:#fff;padding:20px;border-radius:15px;max-width:500px;margin:15px auto;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+input,select,button{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #ccc;font-size:16px}
+button{background:#2e7d32;color:#fff;border:none;font-weight:bold;cursor:pointer}
+.hasil{background:#f1f8e9;padding:15px;border-radius:10px;margin-top:10px}
+</style>
+</head>
+<body>
+<h1>🌾 SAWAHKU</h1>
+<p style="text-align:center">Aplikasi Monitoring Sawah</p>
+
+<div class="card">
+<h3>Tambah Data Sawah</h3>
+<input id="nama" placeholder="Nama Petak Sawah, contoh: Sawah Belakang">
+<input id="luas" type="number" placeholder="Luas (m2)">
+<select id="status">
+<option>Baru Tanam</option>
+<option>Tumbuh</option>
+<option>Siap Panen</option>
+<option>Sudah Panen</option>
+</select>
+<button onclick="tambah()">+ Simpan Sawah</button>
+<div id="list"></div>
+</div>
+
+<div class="card">
+<h3>📊 Ringkasan</h3>
+<div class="hasil" id="ringkasan">Belum ada data</div>
+</div>
+
+<script>
+let data = JSON.parse(localStorage.getItem('sawahku')||'[]');
+function tampil(){
+let html='';
+data.forEach((d,i)=>{
+html+=`<div class="hasil"><b>${d.nama}</b><br>Luas: ${d.luas} m2 - ${d.status} <br><button onclick="hapus(${i})" style="background:#c62828">Hapus</button></div>`;
+});
+document.getElementById('list').innerHTML=html;
+document.getElementById('ringkasan').innerHTML=`Total Petak: ${data.length}<br>Total Luas: ${data.reduce((a,b)=>a+Number(b.luas||0),0)} m2`;
+}
+function tambah(){
+let nama=document.getElementById('nama').value;
+let luas=document.getElementById('luas').value;
+let status=document.getElementById('status').value;
+if(!nama||!luas){alert('Isi nama dan luas dulu!');return;}
+data.push({nama,luas,status});
+localStorage.setItem('sawahku',JSON.stringify(data));
+document.getElementById('nama').value='';
+document.getElementById('luas').value='';
+tampil();
+}
+function hapus(i){data.splice(i,1);localStorage.setItem('sawahku',JSON.stringify(data));tampil();}
+tampil();
+</script>
+</body>
+</html>
