@@ -2,79 +2,111 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SAWAHKU - Perang Hama HD</title>
+<title>SAWAHKU - PvZ Persis Video</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif}
-body{background:#1a3d1a;color:white}
-.topbar{background:linear-gradient(#2e7d32,#1b5e20);padding:12px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.4)}
-.pill{background:#ffeb3b;color:#333;padding:6px 12px;border-radius:20px;font-weight:bold;box-shadow:0 2px 5px rgba(0,0,0,.3)}
-.wrap{max-width:960px;margin:0 auto;padding:12px}
-.card{background:white;color:#333;border-radius:16px;padding:18px;box-shadow:0 4px 20px rgba(0,0,0,.3)}
-input{width:100%;padding:12px;border:2px solid #ddd;border-radius:10px;margin:8px 0;font-size:16px}
-.btn{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(#66bb6a,#43a047);color:white;font-size:18px;font-weight:bold;cursor:pointer;box-shadow:0 3px 0 #2e7d32}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#2b4a1e}
+#game{max-width:1000px;margin:0 auto}
+#topBar{display:flex;background:#6b4a2f;padding:6px;gap:6px;align-items:stretch}
+#sunBox{background:#ffeb3b;border:3px solid #c49000;border-radius:8px;width:90px;text-align:center;padding:8px;font-weight:bold;font-size:20px}
+.seed{background:#e8dcc0;border:3px solid #8d6e63;border-radius:8px;width:95px;text-align:center;cursor:pointer;padding:4px}
+.seed.sel{border-color:#00ff00;background:#c8e6c9;box-shadow:0 0 0 3px #00ff00}
+.seed .img{font-size:32px}
+.seed b{font-size:12px;display:block}
+.seed span{font-size:11px;color:#666}
+#tutor{background:#000;color:#fff;text-align:center;padding:8px;font-weight:bold}
+#field{position:relative;width:100%;height:500px;background:#7ec850;overflow:hidden}
+.lane{position:absolute;left:80px;width:calc(100% - 80px);height:100px;border-bottom:1px solid rgba(0,0,0,.1)}
+.lane:nth-child(even){background:#8fd45e}
+.lane:nth-child(odd){background:#7ec850}
+.house{position:absolute;left:0;top:0;width:80px;height:100%;background:#a1887f;z-index:5;border-right:4px solid #5d4037;display:flex;flex-direction:column;justify-content:space-around;align-items:center;font-size:30px}
+.mower{position:absolute;left:58px;font-size:28px;z-index:6;transition:left .1s linear}
+.cell{position:absolute;width:11.11%;height:100px;cursor:pointer;z-index:2}
+.cell:hover{background:rgba(255,255,255,.4)}
+.plant{position:absolute;font-size:52px;z-index:3;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 3px 2px rgba(0,0,0,.4))}
+.zombie{position:absolute;font-size:56px;z-index:4;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 2px rgba(0,0,0,.4))}
+.zombie .hp{position:absolute;top:-12px;left:50%;transform:translateX(-50%);width:50px;height:8px;background:#333;border:1px solid #000;border-radius:5px;overflow:hidden}
+.zombie .hp i{display:block;height:100%;background:#76ff03}
+.pea{position:absolute;font-size:22px;z-index:2}
+.sun{position:absolute;font-size:38px;z-index:20;cursor:pointer;filter:drop-shadow(0 0 10px yellow)}
+#menu{background:white;color:#333;max-width:600px;margin:40px auto;padding:30px;border-radius:16px;text-align:center}
+#menu input{width:100%;padding:12px;margin:8px 0;border:2px solid #ddd;border-radius:10px}
+#menu button{width:100%;padding:14px;background:#43a047;color:white;border:none;border-radius:12px;font-size:18px;font-weight:bold;cursor:pointer}
 .hidden{display:none!important}
-.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.menu-item{background:#f1f8e9;border:2px solid #c5e1a5;border-radius:14px;padding:16px;text-align:center;cursor:pointer}
-/* SEED BAR HD */
-#seedBar{display:flex;gap:6px;background:linear-gradient(#8d6e63,#6d4c41);padding:10px;border-radius:14px 14px 0 0;align-items:center;overflow-x:auto;border:3px solid #4e342e;border-bottom:none}
-.sunBox{background:linear-gradient(#fff176,#ffeb3b);color:#333;padding:10px;border-radius:10px;font-weight:bold;min-width:80px;text-align:center;border:2px solid #f9a825}
-.seed{background:linear-gradient(#fffde7,#fff8e1);border:2px solid #ffca28;border-radius:10px;padding:8px 6px;cursor:pointer;text-align:center;flex:1;min-width:95px;box-shadow:0 2px 4px rgba(0,0,0,.2)}
-.seed.selected{border-color:#2e7d32;background:#c8e6c9;transform:scale(1.06);box-shadow:0 0 0 3px #43a047}
-.seed b{font-size:13px;color:#333;display:block}
-.seed span{font-size:10px;color:#666}
-/* FIELD HD - SAWAH BENERAN */
-#field{position:relative;width:100%;height:470px;overflow:hidden;border:4px solid #4e342e;border-top:none;border-radius:0 0 14px 14px;background:#7cb342;box-shadow:0 5px 20px rgba(0,0,0,.4)}
-.lane{position:absolute;left:0;width:100%;height:94px;border-bottom:2px solid rgba(0,0,0,.15)}
-.lane:nth-child(odd){background:linear-gradient(90deg,#8bc34a 0%,#9ccc65 50%,#8bc34a 100%)}
-.lane:nth-child(even){background:linear-gradient(90deg,#7cb342 0%,#8bc34a 50%,#7cb342 100%)}
-.lane::after{content:'🌱🌱🌱🌱🌱🌱🌱🌱';position:absolute;bottom:2px;left:0;width:100%;font-size:12px;opacity:.25;letter-spacing:18px;pointer-events:none}
-.cell{position:absolute;width:11.11%;height:100%;cursor:pointer;border-right:1px solid rgba(255,255,255,.15)}
-.cell:hover{background:rgba(255,255,255,.35);box-shadow:inset 0 0 0 2px white}
-.house{position:absolute;left:0;top:0;height:100%;width:38px;background:linear-gradient(#a1887f,#8d6e63);z-index:5;display:flex;align-items:center;justify-content:center;font-size:28px;border-right:3px solid #4e342e}
-.plant{position:absolute;font-size:46px;z-index:3;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 4px 3px rgba(0,0,0,.5));animation:tanamPop .3s ease}
-@keyframes tanamPop{from{transform:translate(-50%,-50%) scale(0)}to{transform:translate(-50%,-50%) scale(1)}}
-.tikus{position:absolute;z-index:4;transform:translate(-50%,-50%);filter:drop-shadow(0 4px 3px rgba(0,0,0,.5))}
-.tikus .hp{position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:52px;height:9px;background:#333;border:2px solid #000;border-radius:10px;overflow:hidden}
-.tikus .hp i{display:block;height:100%;background:linear-gradient(#76ff03,#ffeb3b,#ff5722);transition:width .2s}
-.bullet{position:absolute;font-size:22px;z-index:2;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
-.sun{position:absolute;font-size:40px;z-index:20;cursor:pointer;filter:drop-shadow(0 0 10px gold);animation:jatuhTelur .5s ease}
-@keyframes jatuhTelur{from{transform:scale(0) rotate(0deg)}to{transform:scale(1) rotate(360deg)}}
-.tutor{background:linear-gradient(#333,#222);color:white;padding:12px;border-radius:10px;text-align:center;margin-bottom:10px;font-weight:bold;font-size:14px;border:2px solid #555}
 </style>
 </head>
 <body>
-<div class="topbar"><b style="font-size:20px">🌾 SAWAHKU</b><div><span class="pill">🥚 <span id="sunCount">50</span></span> <span class="pill">🌊 Gelombang <span id="wave">1</span></span></div></div>
-<div class="wrap">
-<div id="loginPage" class="card"><h2 style="text-align:center;color:#2e7d32;font-size:32px">🌾 SAWAHKU</h2><p style="text-align:center;color:#666">Game Petani Untuk Semua Orang - Perang Hama HD</p><input id="namaInput" placeholder="Nama Kamu..."><input id="desaInput" placeholder="Nama Desa Kamu..."><button class="btn" onclick="mulai()">MULAI MAIN ▶</button></div>
-<div id="menuPage" class="hidden"><div class="card"><h2 style="text-align:center">Halo, <span id="namaShow"></span>! 👋</h2><p style="text-align:center">Desa <span id="desaShow"></span> • Siap perang?</p><div class="menu-grid"><div class="menu-item" onclick="showBattle()"><div style="font-size:40px">⚔️🐀</div><b>PERANG LAWAN HAMA</b><p>Mode PvZ HD!</p></div><div class="menu-item" onclick="alert('Segera!')"><div style="font-size:40px">🌱</div><b>TANAM PADI</b></div><div class="menu-item" onclick="alert('Segera!')"><div style="font-size:40px">🛒</div><b>TOKO</b></div><div class="menu-item" onclick="alert('Kamu No.1!')"><div style="font-size:40px">🏆</div><b>PERINGKAT</b></div></div></div></div>
-<div id="battlePage" class="hidden">
-<div class="tutor" id="tutorText">🐔 Tanem AYAM dulu! Ayam ngasih 🥚 Telur, klik telurnya buat dapet point!</div>
-<div id="seedBar">
-<div class="sunBox">🥚 <span id="sunCount2">50</span></div>
-<div class="seed selected" onclick="pilih('ayam',50,this)"><b>🐔 Ayam</b><span>50 • Ngasih Telur</span></div>
-<div class="seed" onclick="pilih('penembak',100,this)"><b>🌾 Penembak</b><span>100 • Nembak</span></div>
-<div class="seed" onclick="pilih('es',125,this)"><b>❄️ Padi Es</b><span>125 • Lambatin</span></div>
-<div class="seed" onclick="pilih('tembok',75,this)"><b>🧱 Tembok</b><span>75 • Nahan</span></div>
-<div class="seed" onclick="pilih('bom',150,this)"><b>💣 Bom Cabe</b><span>150 • Meledak</span></div>
+<div id="menu">
+<h1>🌾 SAWAHKU</h1><p>Plants vs Zombies - Versi Sawah</p>
+<input id="nama" placeholder="Nama Kamu"><input id="desa" placeholder="Nama Desa">
+<button onclick="startGame()">▶ MAIN</button>
 </div>
+
+<div id="game" class="hidden">
+<div id="topBar">
+<div id="sunBox">☀️ <span id="sun">50</span></div>
+<div class="seed sel" onclick="pilih('sunflower',50,this)"><div class="img">🌻</div><b>Sunflower</b><span>50</span></div>
+<div class="seed" onclick="pilih('peashooter',100,this)"><div class="img">🌱</div><b>Peashooter</b><span>100</span></div>
+<div class="seed" onclick="pilih('wall',50,this)"><div class="img">🥜</div><b>Wall-nut</b><span>50</span></div>
+<div class="seed" onclick="pilih('cherry',150,this)"><div class="img">🍒</div><b>Cherry Bomb</b><span>150</span></div>
+<div style="flex:1;background:#333;color:white;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:bold;padding:0 10px">🌊 Wave <span id="wave" style="margin:0 5px">1</span> | 🧟 Mati: <span id="kill">0</span></div>
+</div>
+<div id="tutor">Click on a seed packet to pick it up! Then click on the grass to plant!</div>
 <div id="field"></div>
-<div style="display:flex;gap:10px;margin-top:10px"><button onclick="backMenu()" style="padding:12px 16px;border-radius:10px;border:none;font-weight:bold;cursor:pointer;background:white">← BALIK</button><div style="background:#c8e6c9;color:#2e7d32;padding:12px;border-radius:10px;flex:1;text-align:center;font-weight:bold;box-shadow:0 2px 5px rgba(0,0,0,.2)">Hama Mati: <span id="kill">0</span> | ❤️ Sawah: <span id="sawahHp">100</span></div></div>
-<p style="text-align:center;margin-top:8px;font-size:13px;opacity:.9">1. Klik bibit di atas 2. Klik sawah buat nanem 3. Klik 🥚 buat dapet point! Jangan sampe hama sampe ke gubuk!</p>
 </div>
-</div>
+
 <script>
-let sun=50,kill=0,wave=1,sawahHp=100,selected='ayam',cost=50,plants=[],tikusList=[],bullets=[],gameOn=false;
-function mulai(){let n=document.getElementById('namaInput').value||'Petani';let d=document.getElementById('desaInput').value||'Sawahku';document.getElementById('namaShow').innerText=n;document.getElementById('desaShow').innerText=d;document.getElementById('loginPage').classList.add('hidden');document.getElementById('menuPage').classList.remove('hidden');}
-function showBattle(){document.getElementById('menuPage').classList.add('hidden');document.getElementById('battlePage').classList.remove('hidden');buatKotak();mulaiOtomatis();}
-function backMenu(){gameOn=false;document.getElementById('battlePage').classList.add('hidden');document.getElementById('menuPage').classList.remove('hidden');}
-function pilih(t,c,el){selected=t;cost=c;document.querySelectorAll('.seed').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');}
-function buatKotak(){let f=document.getElementById('field');f.innerHTML='';for(let r=0;r<5;r++){let lane=document.createElement('div');lane.className='lane';lane.style.top=(r*94)+'px';f.appendChild(lane);}let house=document.createElement('div');house.className='house';house.innerText='🏠';f.appendChild(house);for(let r=0;r<5;r++)for(let c=0;c<9;c++){let div=document.createElement('div');div.className='cell';div.style.left=(c*11.11)+'%';div.style.top=(r*94)+'px';div.onclick=()=>tanam(r,c);f.appendChild(div);}}
-function tanam(r,c){if(sun<cost){alert('🥚 Kurang! Klik telur dulu!');return}if(plants.find(p=>p.r===r&&p.c===c)){alert('Udah ada tanaman!');return}sun-=cost;updateUI();let emoji=selected==='ayam'?'🐔':selected==='penembak'?'🌾':selected==='es'?'❄️':selected==='tembok'?'🧱':'💣';let hp=selected==='tembok'?300:100;let el=document.createElement('div');el.className='plant';el.innerText=emoji;el.style.left=((c*11.11)+5.5)+'%';el.style.top=(r*94+47)+'px';document.getElementById('field').appendChild(el);let p={r,c,el,hp,type:selected,lastSun:Date.now()};plants.push(p);if(selected==='ayam'){document.getElementById('tutorText').innerText='🥚 Bagus! Tunggu ayam bertelur, klik telurnya!';}if(selected==='bom'){setTimeout(()=>{tikusList.forEach(t=>{if(t.r===r) t.hp-=200;});el.remove();plants=plants.filter(x=>x.el!==el);},1200);}}
-function updateUI(){document.getElementById('sunCount').innerText=sun;document.getElementById('sunCount2').innerText=sun;document.getElementById('kill').innerText=kill;document.getElementById('wave').innerText=wave;document.getElementById('sawahHp').innerText=sawahHp;}
-function mulaiOtomatis(){if(gameOn) return;gameOn=true;let spawned=0,total=4;setInterval(()=>{if(!gameOn)return;spawnHama();spawned++;if(spawned>=total){spawned=0;total+=2;wave++;updateUI();document.getElementById('tutorText').innerText='🌊 Gelombang '+wave+'! Hama baru dateng!';}},2000);setInterval(()=>{if(!gameOn)return;jatuhTelurLangit();},9000);requestAnimationFrame(loop);}
-function jatuhTelurLangit(){let f=document.getElementById('field');let s=document.createElement('div');s.className='sun';s.innerText='🥚';s.style.left=(10+Math.random()*80)+'%';s.style.top=(20+Math.random()*300)+'px';s.onclick=()=>{sun+=25;updateUI();s.innerText='✨+25';setTimeout(()=>s.remove(),400);};f.appendChild(s);setTimeout(()=>{if(s.parentNode)s.remove()},6000);}
-function spawnHama(){let r=Math.floor(Math.random()*5);let list=[{emoji:'🐀',nama:'Tikus',hp:100,speed:0.10,size:48},{emoji:'🐛',nama:'Ulat',hp:40,speed:0.14,size:34,rombongan:3},{emoji:'🦗',nama:'Belalang',hp:70,speed:0.24,size:44},{emoji:'🦟',nama:'Wereng',hp:30,speed:0.18,size:28},{emoji:'🐌',nama:'Keong Mas',hp:400,speed:0.04,size:48},{emoji:'🐦',nama:'Gagak',hp:90,speed:0.16,size:46,terbang:true},{emoji:'🐍',nama:'Ular',hp:180,speed:0.08,size:50},{emoji:'🪲',nama:'Kumbang',hp:250,speed:0.09,size:46,armor:true},{emoji:'🐗',nama:'Babi',hp:800,speed:0.05,size:68},{emoji:'👑',nama:'RAJA HAMA',hp:2000,speed:0.04,size:74}];let h;if(wave%10===0){h=list[9];}else if(wave%5===0&&Math.random()<0.3){h=list[8];}else{h=list[Math.floor(Math.random()*8)];}let jumlah=h.rombongan||1;for(let i=0;i<jumlah;i++){let el=document.createElement('div');el.className='tikus';el.innerHTML='<div class="hp"><i></i></div>'+h.emoji;el.style.left=(98+i*4)+'%';el.style.top=(r*94+(h.terbang?12:47))+'px';el.style.fontSize=h.size+'px';document.getElementById('field').appendChild(el);tikusList.push({r,x:98+i*4,el,hp:h.hp+wave*20,max:h.hp+wave*20,speed:h.speed,nama:h.nama,terbang:h.terbang||false,armor:h.armor||false,slowUntil:0});}}
-function loop(){if(!gameOn) return;plants.forEach(p=>{if(p.type==='ayam'&&Date.now()-p.lastSun>4000){p.lastSun=Date.now();let f=document.getElementById('field');let s=document.createElement('div');s.className='sun';s.innerText='🥚';s.style.left=((p.c*11.11)+5.5)+'%';s.style.top=(p.r*94+12)+'px';s.onclick=()=>{sun+=25;updateUI();s.innerText='✨+25';setTimeout(()=>s.remove(),400);};f.appendChild(s);setTimeout(()=>{if(s.parentNode)s.remove()},6000);}});tikusList.forEach((t,i)=>{let curSpeed=t.speed;if(Date.now()<t.slowUntil) curSpeed=t.speed*0.4;t.x-=curSpeed;t.el.style.left=t.x+'%';let bar=t.el.querySelector('.hp i');if(bar) bar.style.width=(t.hp/t.max*100)+'%';if(t.hp<=0){t.el.remove();tikusList.splice(i,1);kill++;sun+=10;updateUI();}if(t.x<5){t.el.remove();tikusList.splice(i,1);sawahHp-=20;updateUI();if(sawahHp<=0){alert('😭 Sawah jebol! Coba lagi!');gameOn=false;sawahHp=100;updateUI();}}});plants.forEach(p=>{if(p.type!=='penembak'&&p.type!=='es') return;if(Math.random()<0.02){let b=document.createElement('div');b.className='bullet';b.innerText=p.type==='es'?'🧊':'🌽';b.style.left=((p.c*11.11)+8)+'%';b.style.top=(p.r*94+47)+'px';document.getElementById('field').appendChild(b);bullets.push({el:b,x:(p.c*11.11)+8,r:p.r,isEs:p.type==='es'});}});bullets.forEach((b,i)=>{b.x+=0.8;b.el.style.left=b.x+'%';tikusList.forEach(t=>{if(t.r===b.r&&Math.abs(t.x-b.x)<3){if(t.armor){t.armor=false;}else{t.hp-=25;if(b.isEs) t.slowUntil=Date.now()+3000;}b.el.remove();bullets.splice(i,1);}});if(b.x>100){b.el.remove();bullets.splice(i,1);}});tikusList.forEach(t=>{plants.forEach((p,pi)=>{let px=(p.c*11.11)+5.5;if(!t.terbang&&t.r===p.r&&Math.abs(t.x-px)<4){p.hp-=0.5;if(p.hp<=0){p.el.remove();plants.splice(pi,1);}}});});if(gameOn) requestAnimationFrame(loop);}
+let sun=50, kill=0, wave=1, selected='sunflower', cost=50, plants=[], zombies=[], peas=[], gameOn=false, mowers=[];
+function startGame(){document.getElementById('menu').classList.add('hidden');document.getElementById('game').classList.remove('hidden');buatField();gameOn=true;spawnLoop();sunLoop();requestAnimationFrame(loop);}
+function pilih(t,c,el){selected=t;cost=c;document.querySelectorAll('.seed').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');document.getElementById('tutor').innerText='Now click on the grass to plant your '+t+'!';}
+function buatField(){
+let f=document.getElementById('field'); f.innerHTML='';
+for(let r=0;r<5;r++){let lane=document.createElement('div');lane.className='lane';lane.style.top=(r*100)+'px';f.appendChild(lane);}
+let house=document.createElement('div');house.className='house';house.innerHTML='<div>🏠</div><div>🏠</div><div>🏠</div><div>🏠</div><div>🏠</div>';f.appendChild(house);
+for(let r=0;r<5;r++){let m=document.createElement('div');m.className='mower';m.innerText='🚜';m.style.top=(r*100+30)+'px';f.appendChild(m);mowers.push({r,el:m,x:58,used:false});}
+for(let r=0;r<5;r++)for(let c=0;c<9;c++){let cell=document.createElement('div');cell.className='cell';cell.style.left=(80+c*11.11*0.92)+'%';cell.style.left='calc(80px + '+(c*11.11*0.92)+'%)';cell.style.top=(r*100)+'px';cell.style.width='10.2%';cell.onclick=()=>tanam(r,c);f.appendChild(cell);}
+}
+function tanam(r,c){
+if(sun<cost){alert('Not enough sun! Click the falling sun!');return}
+if(plants.find(p=>p.r===r&&p.c===c)){alert('Already planted!');return}
+sun-=cost;update();
+let emoji=selected==='sunflower'?'🌻':selected==='peashooter'?'🌱':selected==='wall'?'🥜':'🍒';
+let el=document.createElement('div');el.className='plant';el.innerText=emoji;el.style.left='calc(80px + '+(c*10.2+5)+'%)';el.style.top=(r*100+55)+'px';document.getElementById('field').appendChild(el);
+let p={r,c,el,hp:selected==='wall'?400:100,type:selected,last:Date.now()};
+plants.push(p);
+document.getElementById('tutor').innerText='Good! Now wait for sun and zombies!';
+if(selected==='cherry'){setTimeout(()=>{zombies.forEach(z=>{if(z.r===r) z.hp-=300;});el.remove();plants=plants.filter(x=>x!==p);},1000);}
+}
+function update(){document.getElementById('sun').innerText=sun;document.getElementById('wave').innerText=wave;document.getElementById('kill').innerText=kill;}
+function sunLoop(){setInterval(()=>{if(!gameOn)return;let f=document.getElementById('field');let s=document.createElement('div');s.className='sun';s.innerText='☀️';s.style.left=(100+Math.random()*700)+'px';s.style.top=(50+Math.random()*350)+'px';s.onclick=()=>{sun+=25;update();s.innerText='✨+25';setTimeout(()=>s.remove(),400);};f.appendChild(s);setTimeout(()=>{if(s.parentNode)s.remove()},7000);},5000);}
+function spawnLoop(){
+let spawned=0,total=3;
+setInterval(()=>{if(!gameOn)return;spawnZombie();spawned++;if(spawned>=total){spawned=0;total+=2;wave++;update();if(wave%3===0) document.getElementById('tutor').innerText='⚠️ A HUGE WAVE OF ZOMBIES IS APPROACHING!';else document.getElementById('tutor').innerText='Wave '+wave+'! Keep planting!';}},2500);
+}
+function spawnZombie(){
+let r=Math.floor(Math.random()*5);
+let types=[{e:'🧟',hp:150,sp:0.08},{e:'🧟‍♂️',hp:250,sp:0.06},{e:'🧟‍♀️',hp:100,sp:0.12}];
+let t=types[Math.floor(Math.random()*types.length)];
+let el=document.createElement('div');el.className='zombie';el.innerHTML='<div class="hp"><i></i></div>'+t.e;el.style.left='98%';el.style.top=(r*100+55)+'px';document.getElementById('field').appendChild(el);
+zombies.push({r,x:98,el,hp:t.hp+wave*20,max:t.hp+wave*20,speed:t.sp});
+}
+function loop(){
+if(!gameOn) return;
+plants.forEach(p=>{if(p.type==='sunflower'&&Date.now()-p.last>5000){p.last=Date.now();let f=document.getElementById('field');let s=document.createElement('div');s.className='sun';s.innerText='☀️';s.style.left=p.el.style.left;s.style.top=(p.r*100+10)+'px';s.onclick=()=>{sun+=25;update();s.innerText='✨+25';setTimeout(()=>s.remove(),400);};f.appendChild(s);setTimeout(()=>{if(s.parentNode)s.remove()},7000);}});
+zombies.forEach((z,i)=>{
+z.x-=z.speed;z.el.style.left=z.x+'%';let bar=z.el.querySelector('.hp i');if(bar) bar.style.width=(z.hp/z.max*100)+'%';
+if(z.hp<=0){z.el.remove();zombies.splice(i,1);kill++;sun+=10;update();}
+if(z.x<8){
+let m=mowers.find(m=>m.r===z.r&&!m.used);
+if(m&&!m.used){m.used=true;let mx=8;let iv=setInterval(()=>{mx+=1.5;m.el.style.left=mx+'%';zombies.forEach(zz=>{if(zz.r===m.r&&Math.abs(zz.x-mx)<3) zz.hp-=100;});if(mx>100){clearInterval(iv);m.el.remove();}},30);}
+else {z.el.remove();zombies.splice(i,1);alert('Zombies ate your brains! Coba lagi!');gameOn=false;}
+}
+});
+plants.forEach(p=>{if(p.type!=='peashooter')return;if(Math.random()<0.03){let b=document.createElement('div');b.className='pea';b.innerText='🟢';let left=parseFloat(p.el.style.left);b.style.left=p.el.style.left;b.style.top=(p.r*100+55)+'px';document.getElementById('field').appendChild(b);peas.push({el:b,x:90,r:p.r});}});
+peas.forEach((b,i)=>{b.x+=1;b.el.style.left=b.x+'%';zombies.forEach(z=>{if(z.r===b.r&&Math.abs(z.x-b.x)<4){z.hp-=30;b.el.remove();peas.splice(i,1);}});if(b.x>100){b.el.remove();peas.splice(i,1);}});
+zombies.forEach(z=>{plants.forEach((p,pi)=>{let px=parseFloat(p.el.style.left);if(z.r===p.r&&Math.abs(z.x-px)<4){p.hp-=0.4;if(p.hp<=0){p.el.remove();plants.splice(pi,1);}}});});
+if(gameOn) requestAnimationFrame(loop);
+}
 </script>
 </body>
 </html>
