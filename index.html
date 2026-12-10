@@ -1,207 +1,167 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SAWAHKU - Perang Hama PvZ</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAWAHKU - Perang Hama</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif}
-body{background:#1a5d1a;min-height:100vh;color:white;overflow-x:hidden}
-.topbar{background:#2e7d32;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-.topbar b{font-size:20px}
+body{background:#2e7d32;color:white}
+.topbar{background:#1b5e20;padding:10px;display:flex;justify-content:space-between;align-items:center}
 .pill{background:#ffeb3b;color:#333;padding:6px 12px;border-radius:20px;font-weight:bold}
-.wrap{max-width:900px;margin:0 auto;padding:16px}
-.card{background:white;color:#333;border-radius:16px;padding:20px;margin-bottom:16px}
-.card h2{text-align:center;color:#2e7d32}
+.wrap{max-width:920px;margin:0 auto;padding:12px}
+.card{background:white;color:#333;border-radius:16px;padding:18px}
 input{width:100%;padding:12px;border:2px solid #ddd;border-radius:10px;margin:8px 0;font-size:16px}
-.btn{width:100%;padding:14px;border:none;border-radius:12px;background:#43a047;color:white;font-size:18px;font-weight:bold;cursor:pointer;margin-top:8px}
-.btn:active{transform:scale(.98)}
-.btn2{background:#ff9800}
+.btn{width:100%;padding:14px;border:none;border-radius:12px;background:#43a047;color:white;font-size:18px;font-weight:bold;cursor:pointer}
 .hidden{display:none!important}
 .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
 .menu-item{background:#f1f8e9;border:2px solid #c5e1a5;border-radius:14px;padding:16px;text-align:center;cursor:pointer}
-.menu-item b{font-size:16px}
-.menu-item p{font-size:13px;color:#666;margin-top:4px}
-
-/* PVZ BATTLE */
-.battle-top{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.shop-item{background:#fff3cd;border:2px solid #ffca28;border-radius:10px;padding:8px 10px;cursor:pointer;text-align:center;flex:1;min-width:100px}
-.shop-item.selected{border-color:#2e7d32;background:#c8e6c9;transform:scale(1.03)}
-.shop-item b{font-size:14px}
-.shop-item span{font-size:12px;color:#666}
-#field{background:linear-gradient(#7cb342,#558b2f);border:4px solid #3e2723;border-radius:12px;position:relative;width:100%;height:440px;overflow:hidden}
-.lane{position:absolute;left:0;width:100%;height:88px;border-bottom:2px dashed rgba(255,255,255,.25)}
-.lane:nth-child(1){top:0}.lane:nth-child(2){top:88px}.lane:nth-child(3){top:176px}.lane:nth-child(4){top:264px}.lane:nth-child(5){top:352px}
-.cell{position:absolute;width:11.11%;height:100%;border-right:1px solid rgba(255,255,255,.12);cursor:pointer}
-.cell:hover{background:rgba(255,255,255,.2)}
-.plant{position:absolute;font-size:38px;z-index:3;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 3px 2px rgba(0,0,0,.4))}
-.tikus{position:absolute;font-size:42px;z-index:4;transform:translate(-50%,-50%);transition:left .1s linear;filter:drop-shadow(0 3px 2px rgba(0,0,0,.4))}
-.tikus .hp{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:44px;height:7px;background:#ddd;border-radius:10px;overflow:hidden}
+#seedBar{display:flex;gap:6px;background:#8d6e63;padding:8px;border-radius:12px 12px 0 0;align-items:center;overflow-x:auto}
+.sunBox{background:#ffeb3b;color:#333;padding:8px 10px;border-radius:10px;font-weight:bold;min-width:75px;text-align:center;font-size:14px}
+.seed{background:#fff8e1;border:2px solid #ffca28;border-radius:10px;padding:6px 6px;cursor:pointer;text-align:center;flex:1;min-width:90px}
+.seed.selected{border-color:#2e7d32;background:#c8e6c9;transform:scale(1.05)}
+.seed b{font-size:12px;color:#333;display:block}
+.seed span{font-size:10px;color:#666}
+#field{background:linear-gradient(#8bc34a,#689f38);border:4px solid #5d4037;border-top:none;border-radius:0 0 12px 12px;position:relative;width:100%;height:460px;overflow:hidden}
+.lane{position:absolute;left:0;width:100%;height:92px;border-bottom:2px dashed rgba(255,255,255,.3)}
+.cell{position:absolute;width:11.11%;height:100%;cursor:pointer}
+.cell:hover{background:rgba(255,255,255,.25)}
+.plant{position:absolute;font-size:40px;z-index:3;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 3px 2px rgba(0,0,0,.4))}
+.tikus{position:absolute;font-size:42px;z-index:4;transform:translate(-50%,-50%)}
+.tikus .hp{position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:46px;height:7px;background:#eee;border-radius:10px;overflow:hidden}
 .tikus .hp i{display:block;height:100%;background:#e53935}
-.bullet{position:absolute;font-size:18px;z-index:2;pointer-events:none}
-#waveInfo{background:#333;color:white;padding:10px;border-radius:10px;text-align:center;margin-bottom:10px;font-weight:bold}
-.backBtn{background:#fff;color:#333;padding:10px 16px;border-radius:10px;border:none;font-weight:bold;cursor:pointer}
+.bullet{position:absolute;font-size:18px;z-index:2}
+.sun{position:absolute;font-size:34px;z-index:20;cursor:pointer;filter:drop-shadow(0 0 8px yellow)}
+.tutor{background:#333;color:white;padding:10px;border-radius:10px;text-align:center;margin-bottom:10px;font-weight:bold;font-size:14px}
 </style>
 </head>
 <body>
-<div class="topbar"><b>🌾 SAWAHKU</b><div><span class="pill">🪙 <span id="coin">200</span></span> <span class="pill">⭐ Lv <span id="level">1</span></span></div></div>
-
+<div class="topbar"><b>🌾 SAWAHKU</b><div><span class="pill">🥚 <span id="sunCount">50</span></span> <span class="pill">🌊 <span id="wave">1</span></span></div></div>
 <div class="wrap">
-<!-- LOGIN -->
-<div id="loginPage" class="card">
-<h2>🌾 SAWAHKU</h2><p style="text-align:center;color:#666">Game Petani Untuk Semua Orang</p>
-<input id="namaInput" placeholder="Nama Kamu...">
-<input id="desaInput" placeholder="Nama Desa Kamu...">
-<button class="btn" onclick="mulai()">MULAI MAIN ▶</button>
-</div>
+<div id="loginPage" class="card"><h2 style="text-align:center;color:#2e7d32">🌾 SAWAHKU</h2><p style="text-align:center;color:#666">Game Petani Untuk Semua Orang</p><input id="namaInput" placeholder="Nama Kamu..."><input id="desaInput" placeholder="Nama Desa Kamu..."><button class="btn" onclick="mulai()">MULAI MAIN ▶</button></div>
+<div id="menuPage" class="hidden"><div class="card"><h2 style="text-align:center">Halo, <span id="namaShow"></span>! 👋</h2><p style="text-align:center">Desa <span id="desaShow"></span></p><div class="menu-grid"><div class="menu-item" onclick="showBattle()"><div style="font-size:36px">⚔️🐀</div><b>PERANG LAWAN HAMA</b><p>Mode Plants vs Zombie!</p></div><div class="menu-item" onclick="alert('Segera!')"><div style="font-size:36px">🌱</div><b>TANAM PADI</b></div><div class="menu-item" onclick="alert('Segera!')"><div style="font-size:36px">🛒</div><b>TOKO</b></div><div class="menu-item" onclick="alert('Kamu No.1!')"><div style="font-size:36px">🏆</div><b>PERINGKAT</b></div></div></div></div>
 
-<!-- MENU -->
-<div id="menuPage" class="hidden">
-<div class="card"><h2>Selamat Datang, <span id="namaShow"></span>! 👋</h2><p style="text-align:center">Desa <span id="desaShow"></span> • Panen: <span id="panen">0</span> karung</p>
-<div class="menu-grid">
-<div class="menu-item" onclick="showBattle()"><div style="font-size:36px">⚔️🐀</div><b>PERANG LAWAN HAMA</b><p>Mode Plants vs Zombie!</p></div>
-<div class="menu-item" onclick="alert('Mode Tanam lagi dibuat! Main Perang dulu ya!')"><div style="font-size:36px">🌱</div><b>TANAM PADI</b><p>Tanam & Panen</p></div>
-<div class="menu-item" onclick="alert('Toko belum buka!')"><div style="font-size:36px">🛒</div><b>TOKO</b><p>Beli Bibit</p></div>
-<div class="menu-item" onclick="alert('Peringkat Desa: Kamu No.1!')"><div style="font-size:36px">🏆</div><b>PERINGKAT</b><p>Top Petani</p></div>
-</div></div>
-</div>
-
-<!-- BATTLE PVZ -->
 <div id="battlePage" class="hidden">
-<div id="waveInfo">🌊 Gelombang <span id="wave">1</span> / 5 &nbsp;|&nbsp; 🐀 Tikus Mati: <span id="kill">0</span> &nbsp;|&nbsp; ❤️ Sawah: <span id="sawahHp">100</span></div>
-<div class="battle-top">
-<div class="shop-item selected" onclick="pilihTanaman('penembak',50,this)"><b>🌾 Padi Penembak</b><br><span>50 koin • Nembak</span></div>
-<div class="shop-item" onclick="pilihTanaman('bom',100,this)"><b>💣 Bom Cabe</b><br><span>100 koin • Meledak</span></div>
-<div class="shop-item" onclick="pilihTanaman('tembok',75,this)"><b>🧱 Tembok Jerami</b><br><span>75 koin • Kuat</span></div>
+<div class="tutor" id="tutorText">🐔 Tanem AYAM dulu! Ayam ngasih 🥚 Telur, klik telurnya buat dapet point!</div>
+<div id="seedBar">
+<div class="sunBox">🥚 <span id="sunCount2">50</span></div>
+<div class="seed selected" onclick="pilih('ayam',50,this)"><b>🐔 Ayam</b><span>50 • Ngasih Telur</span></div>
+<div class="seed" onclick="pilih('penembak',100,this)"><b>🌾 Penembak</b><span>100 • Nembak</span></div>
+<div class="seed" onclick="pilih('es',125,this)"><b>❄️ Padi Es</b><span>125 • Bikin Lambat</span></div>
+<div class="seed" onclick="pilih('tembok',75,this)"><b>🧱 Tembok</b><span>75 • Nahan</span></div>
+<div class="seed" onclick="pilih('bom',150,this)"><b>💣 Bom Cabe</b><span>150 • Meledak</span></div>
 </div>
-<div id="field">
-<div class="lane"></div><div class="lane"></div><div class="lane"></div><div class="lane"></div><div class="lane"></div>
-</div>
-<div style="display:flex;gap:10px;margin-top:12px">
-<button class="backBtn" onclick="backMenu()">← BALIK</button>
-<button class="btn" style="margin:0" onclick="mulaiPerang()">▶ MULAI GELOMBANG</button>
-</div>
-<p style="text-align:center;margin-top:10px;font-size:13px;opacity:.9">Cara main: Pilih tanaman di atas, terus klik kotak sawah buat nanem. Tikus datang dari kanan!</p>
+<div id="field"></div>
+<div style="display:flex;gap:10px;margin-top:10px"><button onclick="backMenu()" style="padding:12px 16px;border-radius:10px;border:none;font-weight:bold;cursor:pointer">← BALIK</button><div style="background:#c8e6c9;color:#2e7d32;padding:12px;border-radius:10px;flex:1;text-align:center;font-weight:bold">Hama Mati: <span id="kill">0</span> | ❤️ Sawah: <span id="sawahHp">100</span></div></div>
+<p style="text-align:center;margin-top:8px;font-size:13px">1. Klik bibit di atas 2. Klik sawah buat nanem 3. Klik 🥚 yang jatuh buat dapet point!</p>
 </div>
 </div>
 
 <script>
-let coin=200, kill=0, wave=1, sawahHp=100, selected='penembak', selectedCost=50, plants=[], tikusList=[], bullets=[], gameOn=false, spawnTimer=null;
-
-function mulai(){
-let n=document.getElementById('namaInput').value||'Petani';
-let d=document.getElementById('desaInput').value||'Sawahku';
-document.getElementById('namaShow').innerText=n;
-document.getElementById('desaShow').innerText=d;
-document.getElementById('loginPage').classList.add('hidden');
-document.getElementById('menuPage').classList.remove('hidden');
-}
-function showBattle(){
-document.getElementById('menuPage').classList.add('hidden');
-document.getElementById('battlePage').classList.remove('hidden');
-buatKotak();
-}
-function backMenu(){
-gameOn=false; clearInterval(spawnTimer);
-document.getElementById('battlePage').classList.add('hidden');
-document.getElementById('menuPage').classList.remove('hidden');
-}
-function pilihTanaman(t,c,el){
-selected=t; selectedCost=c;
-document.querySelectorAll('.shop-item').forEach(x=>x.classList.remove('selected'));
-el.classList.add('selected');
-}
-function buatKotak(){
-let f=document.getElementById('field');
-f.querySelectorAll('.cell').forEach(e=>e.remove());
-for(let r=0;r<5;r++) for(let c=0;c<9;c++){
-let div=document.createElement('div');
-div.className='cell'; div.style.left=(c*11.11)+'%'; div.style.top=(r*88)+'px';
-div.onclick=()=>tanam(r,c,div);
-f.appendChild(div);
-}
-}
-function tanam(r,c,div){
-if(coin<selectedCost){alert('Koin kurang!');return}
-if(plants.find(p=>p.r===r&&p.c===c)){alert('Udah ada tanaman di sini!');return}
-coin-=selectedCost; updateUI();
-let emoji=selected==='penembak'?'🌾':selected==='bom'?'💣':'🧱';
+let sun=50, kill=0, wave=1, sawahHp=100, selected='ayam', cost=50, plants=[], tikusList=[], bullets=[], gameOn=false;
+function mulai(){let n=document.getElementById('namaInput').value||'Petani';let d=document.getElementById('desaInput').value||'Sawahku';document.getElementById('namaShow').innerText=n;document.getElementById('desaShow').innerText=d;document.getElementById('loginPage').classList.add('hidden');document.getElementById('menuPage').classList.remove('hidden');}
+function showBattle(){document.getElementById('menuPage').classList.add('hidden');document.getElementById('battlePage').classList.remove('hidden');buatKotak();mulaiOtomatis();}
+function backMenu(){gameOn=false;document.getElementById('battlePage').classList.add('hidden');document.getElementById('menuPage').classList.remove('hidden');}
+function pilih(t,c,el){selected=t;cost=c;document.querySelectorAll('.seed').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');}
+function buatKotak(){let f=document.getElementById('field');f.innerHTML='';for(let r=0;r<5;r++){let lane=document.createElement('div');lane.className='lane';lane.style.top=(r*92)+'px';f.appendChild(lane);}for(let r=0;r<5;r++)for(let c=0;c<9;c++){let div=document.createElement('div');div.className='cell';div.style.left=(c*11.11)+'%';div.style.top=(r*92)+'px';div.onclick=()=>tanam(r,c);f.appendChild(div);}}
+function tanam(r,c){
+if(sun<cost){alert('🥚 Kurang! Klik telur yang jatuh dulu!');return}
+if(plants.find(p=>p.r===r&&p.c===c)){alert('Udah ada tanaman!');return}
+sun-=cost;updateUI();
+let emoji=selected==='ayam'?'🐔':selected==='penembak'?'🌾':selected==='es'?'❄️':selected==='tembok'?'🧱':'💣';
 let hp=selected==='tembok'?300:100;
-let el=document.createElement('div'); el.className='plant'; el.innerText=emoji;
-el.style.left=((c*11.11)+5.5)+'%'; el.style.top=(r*88+44)+'px';
-document.getElementById('field').appendChild(el);
-plants.push({r,c,el,hp,type:selected});
+let el=document.createElement('div');el.className='plant';el.innerText=emoji;el.style.left=((c*11.11)+5.5)+'%';el.style.top=(r*92+46)+'px';document.getElementById('field').appendChild(el);
+let p={r,c,el,hp,type:selected,lastSun:Date.now()};
+plants.push(p);
+if(selected==='ayam'){document.getElementById('tutorText').innerText='🥚 Bagus! Tunggu ayam lu bertelur, terus klik telurnya!';}
 if(selected==='bom'){
-setTimeout(()=>{ // bom meledak
-tikusList.forEach(t=>{if(t.r===r && t.x> c*11) t.hp-=120});
-el.remove(); plants=plants.filter(p=>p.el!==el);
-},1500);
-}
-}
-function updateUI(){
-document.getElementById('coin').innerText=coin;
-document.getElementById('kill').innerText=kill;
-document.getElementById('wave').innerText=wave;
-document.getElementById('sawahHp').innerText=sawahHp;
-}
-function mulaiPerang(){
-if(gameOn) return; gameOn=true;
-let count=3+wave*2;
-let spawned=0;
-spawnTimer=setInterval(()=>{
-if(spawned>=count){clearInterval(spawnTimer);return}
-spawnTikus(); spawned++;
+setTimeout(()=>{
+tikusList.forEach(t=>{if(t.r===r) t.hp-=200;});
+el.remove(); plants=plants.filter(x=>x.el!==el);
 },1200);
+}
+}
+function updateUI(){document.getElementById('sunCount').innerText=sun;document.getElementById('sunCount2').innerText=sun;document.getElementById('kill').innerText=kill;document.getElementById('wave').innerText=wave;document.getElementById('sawahHp').innerText=sawahHp;}
+function mulaiOtomatis(){
+if(gameOn) return; gameOn=true;
+let spawned=0,total=4;
+setInterval(()=>{if(!gameOn)return; spawnHama(); spawned++; if(spawned>=total){spawned=0; total+=2; wave++; updateUI(); document.getElementById('tutorText').innerText='🌊 Gelombang '+wave+'! Hama baru dateng!';}},2000);
+setInterval(()=>{if(!gameOn)return; jatuhTelurLangit();},9000);
 requestAnimationFrame(loop);
 }
-function spawnTikus(){
+function jatuhTelurLangit(){
+let f=document.getElementById('field');
+let s=document.createElement('div'); s.className='sun'; s.innerText='🥚'; s.style.left=(10+Math.random()*80)+'%'; s.style.top=(20+Math.random()*300)+'px';
+s.onclick=()=>{sun+=25;updateUI();s.innerText='✨+25';setTimeout(()=>s.remove(),400);};
+f.appendChild(s); setTimeout(()=>{if(s.parentNode)s.remove()},6000);
+}
+function spawnHama(){
 let r=Math.floor(Math.random()*5);
-let el=document.createElement('div'); el.className='tikus';
-el.innerHTML='<div class="hp"><i></i></div>🐀';
-el.style.left='98%'; el.style.top=(r*88+44)+'px';
+let list=[
+{emoji:'🐀',nama:'Tikus',hp:100,speed:0.10,size:42},
+{emoji:'🐛',nama:'Ulat',hp:40,speed:0.14,size:30,rombongan:3},
+{emoji:'🦗',nama:'Belalang',hp:70,speed:0.24,size:38},
+{emoji:'🦟',nama:'Wereng',hp:30,speed:0.18,size:24},
+{emoji:'🐌',nama:'Keong Mas',hp:400,speed:0.04,size:42},
+{emoji:'🐦',nama:'Gagak',hp:90,speed:0.16,size:40,terbang:true},
+{emoji:'🐍',nama:'Ular',hp:180,speed:0.08,size:44},
+{emoji:'🪲',nama:'Kumbang',hp:250,speed:0.09,size:40,armor:true},
+{emoji:'🐗',nama:'Babi',hp:800,speed:0.05,size:62},
+{emoji:'👑',nama:'RAJA HAMA',hp:2000,speed:0.04,size:68},
+];
+let h;
+if(wave%10===0){ h=list[9]; }
+else if(wave%5===0 && Math.random()<0.3){ h=list[8]; }
+else { h=list[Math.floor(Math.random()*8)]; }
+let jumlah=h.rombongan||1;
+for(let i=0;i<jumlah;i++){
+let el=document.createElement('div'); el.className='tikus'; el.innerHTML='<div class="hp"><i></i></div>'+h.emoji;
+el.style.left=(98+i*4)+'%'; el.style.top=(r*92+(h.terbang?10:46))+'px'; el.style.fontSize=h.size+'px';
 document.getElementById('field').appendChild(el);
-tikusList.push({r,x:98,el,hp:100+wave*30,max:100+wave*30,speed:0.12+Math.random()*0.08});
+tikusList.push({r,x:98+i*4,el,hp:h.hp+wave*20,max:h.hp+wave*20,speed:h.speed,nama:h.nama,terbang:h.terbang||false,armor:h.armor||false,slowUntil:0});
+}
 }
 function loop(){
 if(!gameOn) return;
- // tikus jalan
-tikusList.forEach((t,i)=>{
-t.x-=t.speed;
-t.el.style.left=t.x+'%';
-let hpBar=t.el.querySelector('.hp i');
-if(hpBar) hpBar.style.width=(t.hp/t.max*100)+'%';
-if(t.hp<=0){
-t.el.remove(); tikusList.splice(i,1); kill++; coin+=20; updateUI();
-}
-if(t.x<2){ // sampe rumah
-t.el.remove(); tikusList.splice(i,1); sawahHp-=20; updateUI();
-if(sawahHp<=0){alert('😭 Sawah lu jebol! Coba lagi!'); gameOn=false; sawahHp=100; updateUI();}
+plants.forEach(p=>{
+if(p.type==='ayam'&&Date.now()-p.lastSun>4000){
+p.lastSun=Date.now();
+let f=document.getElementById('field');
+let s=document.createElement('div'); s.className='sun'; s.innerText='🥚'; s.style.left=((p.c*11.11)+5.5)+'%'; s.style.top=(p.r*92+10)+'px';
+s.onclick=()=>{sun+=25;updateUI();s.innerText='✨+25';setTimeout(()=>s.remove(),400);};
+f.appendChild(s); setTimeout(()=>{if(s.parentNode)s.remove()},6000);
 }
 });
-// tanaman nembak
+tikusList.forEach((t,i)=>{
+let curSpeed=t.speed;
+if(Date.now()<t.slowUntil) curSpeed=t.speed*0.4;
+t.x-=curSpeed; t.el.style.left=t.x+'%';
+let bar=t.el.querySelector('.hp i'); if(bar) bar.style.width=(t.hp/t.max*100)+'%';
+if(t.hp<=0){ t.el.remove(); tikusList.splice(i,1); kill++; sun+=10; updateUI(); }
+if(t.x<2){ t.el.remove(); tikusList.splice(i,1); sawahHp-=20; updateUI(); if(sawahHp<=0){alert('😭 Sawah jebol! Coba lagi!'); gameOn=false; sawahHp=100; updateUI();} }
+});
 plants.forEach(p=>{
-if(p.type!=='penembak') return;
+if(p.type!=='penembak'&&p.type!=='es') return;
 if(Math.random()<0.02){
-let b=document.createElement('div'); b.className='bullet'; b.innerText='🌽';
-b.style.left=((p.c*11.11)+8)+'%'; b.style.top=(p.r*88+44)+'px';
-document.getElementById('field').appendChild(b);
-bullets.push({el:b,x:(p.c*11.11)+8,r:p.r});
+let b=document.createElement('div'); b.className='bullet'; b.innerText=p.type==='es'?'🧊':'🌽'; b.style.left=((p.c*11.11)+8)+'%'; b.style.top=(p.r*92+46)+'px'; document.getElementById('field').appendChild(b);
+bullets.push({el:b,x:(p.c*11.11)+8,r:p.r,isEs:p.type==='es'});
 }
 });
 bullets.forEach((b,i)=>{
 b.x+=0.8; b.el.style.left=b.x+'%';
 tikusList.forEach(t=>{
-if(t.r===b.r && Math.abs(t.x-b.x)<3){ t.hp-=25; b.el.remove(); bullets.splice(i,1); }
+if(t.r===b.r&&Math.abs(t.x-b.x)<3){
+if(t.armor){ t.armor=false; }
+else { t.hp-=25; if(b.isEs) t.slowUntil=Date.now()+3000; }
+b.el.remove(); bullets.splice(i,1);
+}
 });
 if(b.x>100){b.el.remove(); bullets.splice(i,1);}
 });
-// tikus makan tanaman
 tikusList.forEach(t=>{
 plants.forEach((p,pi)=>{
 let px=(p.c*11.11)+5.5;
-if(t.r===p.r && Math.abs(t.x-px)<4){
-p.hp-=0.5;
-if(p.hp<=0){p.el.remove(); plants.splice(pi,1);}
+if(!t.terbang && t.r===p.r && Math.abs(t.x-px)<4){
+p.hp-=0.5; if(p.hp<=0){p.el.remove(); plants.splice(pi,1);}
 }
 });
 });
