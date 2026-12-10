@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SAWAHKU - PvZ Persis Video</title>
+<title>SAWAHKU - PvZ Animasi Gerak</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:#2b4a1e}
@@ -20,28 +20,33 @@ body{background:#2b4a1e}
 .lane:nth-child(even){background:#8fd45e}
 .lane:nth-child(odd){background:#7ec850}
 .house{position:absolute;left:0;top:0;width:80px;height:100%;background:#a1887f;z-index:5;border-right:4px solid #5d4037;display:flex;flex-direction:column;justify-content:space-around;align-items:center;font-size:30px}
-.mower{position:absolute;left:58px;font-size:28px;z-index:6;transition:left .1s linear}
-.cell{position:absolute;width:11.11%;height:100px;cursor:pointer;z-index:2}
+.mower{position:absolute;left:58px;font-size:28px;z-index:6;animation:geterMesin .2s linear infinite}
+.cell{position:absolute;height:100px;cursor:pointer;z-index:2}
 .cell:hover{background:rgba(255,255,255,.4)}
-.plant{position:absolute;font-size:52px;z-index:3;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 3px 2px rgba(0,0,0,.4))}
-.zombie{position:absolute;font-size:56px;z-index:4;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 2px rgba(0,0,0,.4))}
+.plant{position:absolute;font-size:52px;z-index:3;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 3px 2px rgba(0,0,0,.4));animation:goyangTanaman 1.5s ease-in-out infinite}
+.zombie{position:absolute;font-size:56px;z-index:4;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 2px rgba(0,0,0,.4));animation:jalanZombie .6s ease-in-out infinite}
 .zombie .hp{position:absolute;top:-12px;left:50%;transform:translateX(-50%);width:50px;height:8px;background:#333;border:1px solid #000;border-radius:5px;overflow:hidden}
 .zombie .hp i{display:block;height:100%;background:#76ff03}
-.pea{position:absolute;font-size:22px;z-index:2}
-.sun{position:absolute;font-size:38px;z-index:20;cursor:pointer;filter:drop-shadow(0 0 10px yellow)}
+.pea{position:absolute;font-size:22px;z-index:2;animation:muterPeluru .3s linear infinite}
+.sun{position:absolute;font-size:38px;z-index:20;cursor:pointer;filter:drop-shadow(0 0 10px yellow);animation:muterMatahari 2s linear infinite}
 #menu{background:white;color:#333;max-width:600px;margin:40px auto;padding:30px;border-radius:16px;text-align:center}
 #menu input{width:100%;padding:12px;margin:8px 0;border:2px solid #ddd;border-radius:10px}
 #menu button{width:100%;padding:14px;background:#43a047;color:white;border:none;border-radius:12px;font-size:18px;font-weight:bold;cursor:pointer}
 .hidden{display:none!important}
+/* ANIMASI SEMUA GERAK */
+@keyframes goyangTanaman{0%,100%{transform:translate(-50%,-50%) rotate(-3deg)}50%{transform:translate(-50%,-50%) rotate(3deg)}}
+@keyframes jalanZombie{0%,100%{transform:translate(-50%,-50%) rotate(-4deg) translateY(0)}50%{transform:translate(-50%,-50%) rotate(4deg) translateY(-4px)}}
+@keyframes muterMatahari{from{transform:rotate(0deg) scale(1)}50%{transform:rotate(180deg) scale(1.15)}to{transform:rotate(360deg) scale(1)}}
+@keyframes muterPeluru{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes geterMesin{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
 </style>
 </head>
 <body>
 <div id="menu">
-<h1>🌾 SAWAHKU</h1><p>Plants vs Zombies - Versi Sawah</p>
+<h1>🌾 SAWAHKU</h1><p>Plants vs Zombies - Animasi Gerak</p>
 <input id="nama" placeholder="Nama Kamu"><input id="desa" placeholder="Nama Desa">
 <button onclick="startGame()">▶ MAIN</button>
 </div>
-
 <div id="game" class="hidden">
 <div id="topBar">
 <div id="sunBox">☀️ <span id="sun">50</span></div>
@@ -54,59 +59,17 @@ body{background:#2b4a1e}
 <div id="tutor">Click on a seed packet to pick it up! Then click on the grass to plant!</div>
 <div id="field"></div>
 </div>
-
 <script>
-let sun=50, kill=0, wave=1, selected='sunflower', cost=50, plants=[], zombies=[], peas=[], gameOn=false, mowers=[];
+let sun=50,kill=0,wave=1,selected='sunflower',cost=50,plants=[],zombies=[],peas=[],gameOn=false,mowers=[];
 function startGame(){document.getElementById('menu').classList.add('hidden');document.getElementById('game').classList.remove('hidden');buatField();gameOn=true;spawnLoop();sunLoop();requestAnimationFrame(loop);}
 function pilih(t,c,el){selected=t;cost=c;document.querySelectorAll('.seed').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');document.getElementById('tutor').innerText='Now click on the grass to plant your '+t+'!';}
-function buatField(){
-let f=document.getElementById('field'); f.innerHTML='';
-for(let r=0;r<5;r++){let lane=document.createElement('div');lane.className='lane';lane.style.top=(r*100)+'px';f.appendChild(lane);}
-let house=document.createElement('div');house.className='house';house.innerHTML='<div>🏠</div><div>🏠</div><div>🏠</div><div>🏠</div><div>🏠</div>';f.appendChild(house);
-for(let r=0;r<5;r++){let m=document.createElement('div');m.className='mower';m.innerText='🚜';m.style.top=(r*100+30)+'px';f.appendChild(m);mowers.push({r,el:m,x:58,used:false});}
-for(let r=0;r<5;r++)for(let c=0;c<9;c++){let cell=document.createElement('div');cell.className='cell';cell.style.left=(80+c*11.11*0.92)+'%';cell.style.left='calc(80px + '+(c*11.11*0.92)+'%)';cell.style.top=(r*100)+'px';cell.style.width='10.2%';cell.onclick=()=>tanam(r,c);f.appendChild(cell);}
-}
-function tanam(r,c){
-if(sun<cost){alert('Not enough sun! Click the falling sun!');return}
-if(plants.find(p=>p.r===r&&p.c===c)){alert('Already planted!');return}
-sun-=cost;update();
-let emoji=selected==='sunflower'?'🌻':selected==='peashooter'?'🌱':selected==='wall'?'🥜':'🍒';
-let el=document.createElement('div');el.className='plant';el.innerText=emoji;el.style.left='calc(80px + '+(c*10.2+5)+'%)';el.style.top=(r*100+55)+'px';document.getElementById('field').appendChild(el);
-let p={r,c,el,hp:selected==='wall'?400:100,type:selected,last:Date.now()};
-plants.push(p);
-document.getElementById('tutor').innerText='Good! Now wait for sun and zombies!';
-if(selected==='cherry'){setTimeout(()=>{zombies.forEach(z=>{if(z.r===r) z.hp-=300;});el.remove();plants=plants.filter(x=>x!==p);},1000);}
-}
+function buatField(){let f=document.getElementById('field');f.innerHTML='';for(let r=0;r<5;r++){let lane=document.createElement('div');lane.className='lane';lane.style.top=(r*100)+'px';f.appendChild(lane);}let house=document.createElement('div');house.className='house';house.innerHTML='<div>🏠</div><div>🏠</div><div>🏠</div><div>🏠</div><div>🏠</div>';f.appendChild(house);for(let r=0;r<5;r++){let m=document.createElement('div');m.className='mower';m.innerText='🚜';m.style.top=(r*100+30)+'px';f.appendChild(m);mowers.push({r,el:m,x:58,used:false});}for(let r=0;r<5;r++)for(let c=0;c<9;c++){let cell=document.createElement('div');cell.className='cell';cell.style.left='calc(80px + '+(c*10.2)+'%)';cell.style.top=(r*100)+'px';cell.style.width='10.2%';cell.onclick=()=>tanam(r,c);f.appendChild(cell);}}
+function tanam(r,c){if(sun<cost){alert('Not enough sun!');return}if(plants.find(p=>p.r===r&&p.c===c)){alert('Already planted!');return}sun-=cost;update();let emoji=selected==='sunflower'?'🌻':selected==='peashooter'?'🌱':selected==='wall'?'🥜':'🍒';let el=document.createElement('div');el.className='plant';el.innerText=emoji;el.style.left='calc(80px + '+(c*10.2+5)+'%)';el.style.top=(r*100+55)+'px';document.getElementById('field').appendChild(el);let p={r,c,el,hp:selected==='wall'?400:100,type:selected,last:Date.now()};plants.push(p);document.getElementById('tutor').innerText='Good! Keep planting!';if(selected==='cherry'){setTimeout(()=>{zombies.forEach(z=>{if(z.r===r) z.hp-=300;});el.remove();plants=plants.filter(x=>x!==p);},1000);}}
 function update(){document.getElementById('sun').innerText=sun;document.getElementById('wave').innerText=wave;document.getElementById('kill').innerText=kill;}
 function sunLoop(){setInterval(()=>{if(!gameOn)return;let f=document.getElementById('field');let s=document.createElement('div');s.className='sun';s.innerText='☀️';s.style.left=(100+Math.random()*700)+'px';s.style.top=(50+Math.random()*350)+'px';s.onclick=()=>{sun+=25;update();s.innerText='✨+25';setTimeout(()=>s.remove(),400);};f.appendChild(s);setTimeout(()=>{if(s.parentNode)s.remove()},7000);},5000);}
-function spawnLoop(){
-let spawned=0,total=3;
-setInterval(()=>{if(!gameOn)return;spawnZombie();spawned++;if(spawned>=total){spawned=0;total+=2;wave++;update();if(wave%3===0) document.getElementById('tutor').innerText='⚠️ A HUGE WAVE OF ZOMBIES IS APPROACHING!';else document.getElementById('tutor').innerText='Wave '+wave+'! Keep planting!';}},2500);
-}
-function spawnZombie(){
-let r=Math.floor(Math.random()*5);
-let types=[{e:'🧟',hp:150,sp:0.08},{e:'🧟‍♂️',hp:250,sp:0.06},{e:'🧟‍♀️',hp:100,sp:0.12}];
-let t=types[Math.floor(Math.random()*types.length)];
-let el=document.createElement('div');el.className='zombie';el.innerHTML='<div class="hp"><i></i></div>'+t.e;el.style.left='98%';el.style.top=(r*100+55)+'px';document.getElementById('field').appendChild(el);
-zombies.push({r,x:98,el,hp:t.hp+wave*20,max:t.hp+wave*20,speed:t.sp});
-}
-function loop(){
-if(!gameOn) return;
-plants.forEach(p=>{if(p.type==='sunflower'&&Date.now()-p.last>5000){p.last=Date.now();let f=document.getElementById('field');let s=document.createElement('div');s.className='sun';s.innerText='☀️';s.style.left=p.el.style.left;s.style.top=(p.r*100+10)+'px';s.onclick=()=>{sun+=25;update();s.innerText='✨+25';setTimeout(()=>s.remove(),400);};f.appendChild(s);setTimeout(()=>{if(s.parentNode)s.remove()},7000);}});
-zombies.forEach((z,i)=>{
-z.x-=z.speed;z.el.style.left=z.x+'%';let bar=z.el.querySelector('.hp i');if(bar) bar.style.width=(z.hp/z.max*100)+'%';
-if(z.hp<=0){z.el.remove();zombies.splice(i,1);kill++;sun+=10;update();}
-if(z.x<8){
-let m=mowers.find(m=>m.r===z.r&&!m.used);
-if(m&&!m.used){m.used=true;let mx=8;let iv=setInterval(()=>{mx+=1.5;m.el.style.left=mx+'%';zombies.forEach(zz=>{if(zz.r===m.r&&Math.abs(zz.x-mx)<3) zz.hp-=100;});if(mx>100){clearInterval(iv);m.el.remove();}},30);}
-else {z.el.remove();zombies.splice(i,1);alert('Zombies ate your brains! Coba lagi!');gameOn=false;}
-}
-});
-plants.forEach(p=>{if(p.type!=='peashooter')return;if(Math.random()<0.03){let b=document.createElement('div');b.className='pea';b.innerText='🟢';let left=parseFloat(p.el.style.left);b.style.left=p.el.style.left;b.style.top=(p.r*100+55)+'px';document.getElementById('field').appendChild(b);peas.push({el:b,x:90,r:p.r});}});
-peas.forEach((b,i)=>{b.x+=1;b.el.style.left=b.x+'%';zombies.forEach(z=>{if(z.r===b.r&&Math.abs(z.x-b.x)<4){z.hp-=30;b.el.remove();peas.splice(i,1);}});if(b.x>100){b.el.remove();peas.splice(i,1);}});
-zombies.forEach(z=>{plants.forEach((p,pi)=>{let px=parseFloat(p.el.style.left);if(z.r===p.r&&Math.abs(z.x-px)<4){p.hp-=0.4;if(p.hp<=0){p.el.remove();plants.splice(pi,1);}}});});
-if(gameOn) requestAnimationFrame(loop);
-}
+function spawnLoop(){let spawned=0,total=3;setInterval(()=>{if(!gameOn)return;spawnZombie();spawned++;if(spawned>=total){spawned=0;total+=2;wave++;update();if(wave%3===0) document.getElementById('tutor').innerText='⚠️ A HUGE WAVE OF ZOMBIES IS APPROACHING!';else document.getElementById('tutor').innerText='Wave '+wave+'! Keep planting!';}},2500);}
+function spawnZombie(){let r=Math.floor(Math.random()*5);let types=[{e:'🧟',hp:150,sp:0.08},{e:'🧟‍♂️',hp:250,sp:0.06},{e:'🧟‍♀️',hp:100,sp:0.12},{e:'🐀',hp:120,sp:0.10},{e:'🐛',hp:60,sp:0.14},{e:'🦗',hp:80,sp:0.20}];let t=types[Math.floor(Math.random()*types.length)];let el=document.createElement('div');el.className='zombie';el.innerHTML='<div class="hp"><i></i></div>'+t.e;el.style.left='98%';el.style.top=(r*100+55)+'px';document.getElementById('field').appendChild(el);zombies.push({r,x:98,el,hp:t.hp+wave*20,max:t.hp+wave*20,speed:t.sp});}
+function loop(){if(!gameOn) return;plants.forEach(p=>{if(p.type==='sunflower'&&Date.now()-p.last>5000){p.last=Date.now();let f=document.getElementById('field');let s=document.createElement('div');s.className='sun';s.innerText='☀️';s.style.left=p.el.style.left;s.style.top=(p.r*100+10)+'px';s.onclick=()=>{sun+=25;update();s.innerText='✨+25';setTimeout(()=>s.remove(),400);};f.appendChild(s);setTimeout(()=>{if(s.parentNode)s.remove()},7000);}});zombies.forEach((z,i)=>{z.x-=z.speed;z.el.style.left=z.x+'%';let bar=z.el.querySelector('.hp i');if(bar) bar.style.width=(z.hp/z.max*100)+'%';if(z.hp<=0){z.el.remove();zombies.splice(i,1);kill++;sun+=10;update();}if(z.x<8){let m=mowers.find(m=>m.r===z.r&&!m.used);if(m&&!m.used){m.used=true;let mx=8;let iv=setInterval(()=>{mx+=1.5;m.el.style.left=mx+'%';zombies.forEach(zz=>{if(zz.r===m.r&&Math.abs(zz.x-mx)<3) zz.hp-=100;});if(mx>100){clearInterval(iv);m.el.remove();}},30);}else{z.el.remove();zombies.splice(i,1);alert('Zombies ate your brains!');gameOn=false;}}});plants.forEach(p=>{if(p.type!=='peashooter')return;if(Math.random()<0.03){let b=document.createElement('div');b.className='pea';b.innerText='🟢';b.style.left=p.el.style.left;b.style.top=(p.r*100+55)+'px';document.getElementById('field').appendChild(b);peas.push({el:b,x:90,r:p.r});}});peas.forEach((b,i)=>{b.x+=1;b.el.style.left=b.x+'%';zombies.forEach(z=>{if(z.r===b.r&&Math.abs(z.x-b.x)<4){z.hp-=30;b.el.remove();peas.splice(i,1);}});if(b.x>100){b.el.remove();peas.splice(i,1);}});zombies.forEach(z=>{plants.forEach((p,pi)=>{let px=parseFloat(p.el.style.left);if(z.r===p.r&&Math.abs(z.x-px)<4){p.hp-=0.4;if(p.hp<=0){p.el.remove();plants.splice(pi,1);}}});});if(gameOn) requestAnimationFrame(loop);}
 </script>
 </body>
 </html>
