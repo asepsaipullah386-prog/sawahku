@@ -1,27 +1,63 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>SAWAHKU - Game & Monitoring</title>
-<style>body{font-family:Arial;background:#e8f5e9;margin:0;padding:15px;text-align:center}h1{color:#2e7d32}.box{background:#fff;padding:20px;border-radius:20px;max-width:500px;margin:15px auto;box-shadow:0 2px 10px rgba(0,0,0,.1)}.sawah{font-size:90px}.btn{padding:14px;margin:6px;border:none;border-radius:12px;font-size:17px;font-weight:bold;cursor:pointer;width:95%}.tanam{background:#8bc34a}.siram{background:#29b6f6;color:#fff}.panen{background:#ffca28}.dash{background:#2e7d32;color:#fff}input,select{width:95%;padding:12px;margin:6px;border-radius:10px;border:1px solid #ccc}.hasil{background:#f1f8e9;padding:12px;border-radius:10px;margin:8px 0;text-align:left}.tab{padding:10px 20px;border-radius:20px;border:none;font-weight:bold;cursor:pointer;margin:5px}.aktif{background:#2e7d32;color:#fff}</style></head>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>SAWAHKU</title>
+<style>
+*{box-sizing:border-box}body{font-family:Arial;background:#E8F5E9;margin:0}
+.login{max-width:380px;margin:50px auto;background:#fff;padding:25px;border-radius:20px;text-align:center}
+.login input{width:100%;padding:13px;margin:8px 0;border-radius:10px;border:1px solid #ddd;font-size:16px}
+.btn{width:100%;padding:15px;border:none;border-radius:12px;font-weight:bold;font-size:17px;cursor:pointer;margin:5px 0}
+.top{background:#2E7D32;color:#fff;padding:12px;display:flex;align-items:center;gap:10px}
+.ava{width:50px;height:50px;background:#fff;border-radius:50%;font-size:28px;display:flex;align-items:center;justify-content:center}
+.xpbar{background:rgba(255,255,255,.3);border-radius:20px;height:20px;overflow:hidden;margin-top:5px}.xpfill{background:#FFEB3B;height:100%;color:#333;font-size:11px;line-height:20px;text-align:center;font-weight:bold}
+.res{display:flex;gap:8px;padding:10px}.res div{background:#fff;padding:10px;border-radius:12px;flex:1;text-align:center;font-weight:bold}
+.village{background:#81C784;margin:10px;border-radius:18px;padding:15px;text-align:center}
+.card{background:#fff;border-radius:12px;padding:12px;margin:6px;display:inline-block;width:110px;cursor:pointer}
+.sawah{background:#388E3C;color:#fff;border-radius:12px;padding:15px;margin-top:10px;cursor:pointer}
+.notif{background:#FFF176;padding:10px;border-radius:10px;font-weight:bold;margin:10px;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
+.b2{padding:16px;border:none;border-radius:14px;font-size:17px;font-weight:bold;color:#fff;cursor:pointer}
+.page{display:none;padding:12px}.page .box{background:#fff;border-radius:18px;padding:20px;max-width:450px;margin:auto;text-align:center}
+.setRow{display:flex;justify-content:space-between;align-items:center;background:#F1F8E9;padding:12px;border-radius:10px;margin:8px 0;text-align:left}
+.setRow input{width:60%;padding:8px;border-radius:8px;border:1px solid #ccc}
+</style></head>
 <body>
-<h1>🌾 SAWAHKU</h1>
-<button class="tab aktif" id="tabGame" onclick="show('game')">🎮 GAME</button>
-<button class="tab" id="tabDash" onclick="show('dash')">📊 DASHBOARD</button>
-<div id="gamePage">
-<div class="box"><h2>💰 Koin: <span id="koin">0</span> | ⭐ Level: <span id="level">1</span></h2><div class="sawah" id="emoji">🟫</div><p id="status">Lahan Kosong - Tanam dulu!</p><button class="btn tanam" onclick="tanam()">🌱 TANAM PADI</button><button class="btn siram" onclick="siram()">💧 SIRAM (Butuh 3x)</button><button class="btn panen" onclick="panen()">🌾 PANEN +50 KOIN</button><p>Air: <span id="air">0</span>/3 | Tumbuh: <span id="tumbuh">0</span>% | Total Panen: <span id="totalPanen">0</span>x</p><button class="btn dash" onclick="show('dash')">📊 LIHAT DASHBOARD MONITORING →</button></div>
+<div id="loginPage" class="login"><h1 style="color:#2E7D32">🌾 SAWAHKU</h1><p>Game Petani Untuk Semua Orang</p><input id="namaInput" placeholder="Nama Kamu"><input id="desaInput" placeholder="Nama Desa Kamu"><button class="btn" style="background:#2E7D32;color:#fff" onclick="mulai()">▶️ MULAI MAIN</button></div>
+<div id="home" style="display:none">
+<div class="top"><div class="ava">🧑‍🌾</div><div style="flex:1"><b id="namaPemain">Petani</b><br><small>Desa <span id="namaDesa">-</span> • Level <span id="lvl">1</span></small><div class="xpbar"><div class="xpfill" id="xpfill" style="width:0%">0 / 100 XP</div></div></div><button onclick="show('setting')" style="background:#fff;border:none;font-size:22px;padding:8px 10px;border-radius:10px;cursor:pointer">⚙️</button></div>
+<div class="res"><div>🪙<br><span id="koin">0</span> Koin</div><div>🌾<br><span id="padi">0</span> Padi</div><div>🪵<br><span id="kayu">0</span> Kayu</div></div>
+<div class="village"><b style="color:#fff">🏡 DESA <span id="desaJudul">-</span></b><br><div class="card" onclick="kumpul()">🏪<br><b>Warung Lv <span id="lvWarung">1</span></b><br><small>Klik Kumpul</small></div><div class="card">🏚️<br><b>Lumbung</b></div><div class="card">🕌<br><b>Masjid</b></div><div class="sawah" onclick="panen()">🌾🌾🌾 SAWAH 🌾🌾🌾<br>Klik untuk Panen</div></div>
+<div class="notif" onclick="kumpul()">⚠️ Warung Penuh! Kumpulkan <span id="dapatKoin">20</span> Koin</div>
+<div class="grid"><button class="b2" style="background:#D32F2F" onclick="show('perang')">⚔️ PERANG</button><button class="b2" style="background:#1976D2" onclick="show('bangun')">🏗️ BANGUN</button><button class="b2" style="background:#388E3C" onclick="panen()">🌾 PANEN</button><button class="b2" style="background:#7B1FA2" onclick="show('rank')">🏆 PERINGKAT</button></div>
+<button class="btn" style="background:#607D8B;color:#fff;width:calc(100% - 24px);margin:0 12px 12px" onclick="show('setting')">⚙️ PENGATURAN</button>
 </div>
-<div id="dashPage" style="display:none">
-<div class="box"><h2>📊 Dashboard Monitoring</h2><p>Total Koin: <b id="dKoin">0</b> | Total Panen: <b id="dPanen">0</b> | Level: <b id="dLevel">1</b></p><hr><h3>Tambah Data Sawah Asli</h3><input id="nama" placeholder="Nama Petak, contoh: Sawah Belakang"><input id="luas" type="number" placeholder="Luas m2"><select id="st"><option>Baru Tanam</option><option>Tumbuh</option><option>Siap Panen</option><option>Sudah Panen</option></select><button class="btn dash" onclick="tambah()">+ Simpan Data Sawah</button><div id="list"></div><button class="btn tanam" onclick="show('game')">← BALIK KE GAME</button></div>
-</div>
+
+<div id="perang" class="page"><div class="box"><h2>⚔️ PERANG LAWAN HAMA</h2><p style="font-size:50px">🐀</p><p>Darah Tikus: <span id="hp">100</span>/100</p><button class="b2" style="background:#D32F2F" onclick="serang()">⚔️ SERANG!</button><p id="hPerang"></p><button class="b2" style="background:#1976D2" onclick="show('home')">← BALIK</button></div></div>
+<div id="bangun" class="page"><div class="box"><h2>🏗️ BANGUN</h2><p>Warung Lv <span id="lvWarung2">1</span></p><p>Butuh: 100 Koin + 5 Kayu</p><button class="b2" style="background:#1976D2" onclick="upgrade()">⬆️ UPGRADE</button><p id="hBangun"></p><button class="b2" style="background:#1976D2" onclick="show('home')">← BALIK</button></div></div>
+<div id="rank" class="page"><div class="box"><h2>🏆 PERINGKAT</h2><div id="listRank"></div><button class="b2" style="background:#7B1FA2" onclick="show('home')">← BALIK</button></div></div>
+
+<div id="setting" class="page"><div class="box"><h2>⚙️ PENGATURAN</h2>
+<div class="setRow"><span>👤 Nama Kamu</span><input id="setNama" placeholder="Nama"></div>
+<div class="setRow"><span>🏡 Nama Desa</span><input id="setDesa" placeholder="Desa"></div>
+<div class="setRow"><span>🔊 Suara Game</span><button id="btnSuara" onclick="toggleSuara()" style="padding:8px 15px;border:none;border-radius:8px;background:#43A047;color:#fff;font-weight:bold">HIDUP</button></div>
+<div class="setRow"><span>🌙 Mode</span><button id="btnMode" onclick="toggleMode()" style="padding:8px 15px;border:none;border-radius:8px;background:#333;color:#fff;font-weight:bold">TERANG</button></div>
+<button class="b2" style="background:#2E7D32;width:100%;margin:8px 0" onclick="simpanSetting()">💾 SIMPAN PENGATURAN</button>
+<button class="b2" style="background:#FF9800;width:100%;margin:8px 0" onclick="logout()">🚪 KELUAR / GANTI AKUN</button>
+<button class="b2" style="background:#D32F2F;width:100%;margin:8px 0" onclick="resetGame()">🗑️ HAPUS / RESET GAME</button>
+<button class="b2" style="background:#607D8B;width:100%" onclick="show('home')">← BALIK KE DESA</button>
+</div></div>
+
 <script>
-let koin=Number(localStorage.getItem('sawah_koin')||0),air=0,tumbuh=0,ada=false,panenCount=Number(localStorage.getItem('sawah_panen')||0);
-let data=JSON.parse(localStorage.getItem('sawah_data')||'[]');
-function save(){localStorage.setItem('sawah_koin',koin);localStorage.setItem('sawah_panen',panenCount);localStorage.setItem('sawah_data',JSON.stringify(data));}
-function update(){document.getElementById('koin').innerText=koin;document.getElementById('dKoin').innerText=koin;document.getElementById('air').innerText=air;document.getElementById('tumbuh').innerText=tumbuh;document.getElementById('totalPanen').innerText=panenCount;document.getElementById('dPanen').innerText=panenCount;document.getElementById('level').innerText=Math.floor(koin/100)+1;document.getElementById('dLevel').innerText=Math.floor(koin/100)+1;let e=document.getElementById('emoji');if(!ada)e.innerText='🟫';else if(tumbuh<30)e.innerText='🌱';else if(tumbuh<70)e.innerText='🌿';else if(tumbuh<100)e.innerText='🌾';else e.innerText='🌾🌾🌾';}
-function show(p){document.getElementById('gamePage').style.display=p=='game'?'block':'none';document.getElementById('dashPage').style.display=p=='dash'?'block':'none';document.getElementById('tabGame').className='tab '+(p=='game'?'aktif':'');document.getElementById('tabDash').className='tab '+(p=='dash'?'aktif':'');tampil();}
-function tanam(){if(ada){alert('Udah ada tanaman!');return}ada=true;air=0;tumbuh=0;document.getElementById('status').innerText='Baru ditanam, siram 3x!';update()}
-function siram(){if(!ada){alert('Tanam dulu!');return}if(air>=3){alert('Udah cukup air!');return}air++;tumbuh+=35;if(tumbuh>=100){tumbuh=100;document.getElementById('status').innerText='Siap Panen!'}else document.getElementById('status').innerText='Tumbuh... siram lagi!';update()}
-function panen(){if(!ada||tumbuh<100){alert('Belum siap panen! Siram sampai 100%');return}koin+=50;panenCount++;ada=false;air=0;tumbuh=0;document.getElementById('status').innerText='Panen! +50 Koin!';save();update()}
-function tampil(){let h='';data.forEach((d,i)=>{h+=`<div class="hasil"><b>${d.nama}</b> - ${d.luas} m2 - ${d.status} <button onclick="hapus(${i})" style="background:#c62828;color:#fff;border:none;padding:5px 10px;border-radius:8px">Hapus</button></div>`});document.getElementById('list').innerHTML=h||'Belum ada data sawah';}
-function tambah(){let n=document.getElementById('nama').value,l=document.getElementById('luas').value,s=document.getElementById('st').value;if(!n||!l){alert('Isi nama dan luas!');return}data.push({nama:n,luas:l,status:s});save();document.getElementById('nama').value='';document.getElementById('luas').value='';tampil()}
-function hapus(i){data.splice(i,1);save();tampil()}
-update();tampil();
+let nama='',desa='',koin=0,padi=0,kayu=0,xp=0,lv=1,warungLv=1,hp=100,suara=true,gelap=false;
+function mulai(){let n=document.getElementById('namaInput').value.trim();let d=document.getElementById('desaInput').value.trim();if(!n){alert('Isi nama dulu!');return}nama=n;desa=d||'Desaku';document.getElementById('loginPage').style.display='none';document.getElementById('home').style.display='block';document.getElementById('setNama').value=nama;document.getElementById('setDesa').value=desa;upd();}
+function upd(){document.getElementById('namaPemain').innerText=nama;document.getElementById('namaDesa').innerText=desa;document.getElementById('desaJudul').innerText=desa.toUpperCase();document.getElementById('lvl').innerText=lv;document.getElementById('koin').innerText=koin;document.getElementById('padi').innerText=padi;document.getElementById('kayu').innerText=kayu;document.getElementById('lvWarung').innerText=warungLv;document.getElementById('lvWarung2').innerText=warungLv;document.getElementById('dapatKoin').innerText=warungLv*20;document.getElementById('xpfill').innerText=xp+' / 100 XP';document.getElementById('xpfill').style.width=xp+'%';document.getElementById('listRank').innerHTML=`<p><b>1. ${nama} (Kamu)</b> - Lv ${lv} - ${koin} Koin 🥇</p><p>2. Asep - Lv 5 - 850 Koin</p><p>3. Dedi - Lv 4 - 600 Koin</p><p>4. Siti - Lv 3 - 350 Koin</p>`;}
+function show(p){document.getElementById('home').style.display=p=='home'?'block':'none';['perang','bangun','rank','setting'].forEach(x=>document.getElementById(x).style.display=x==p?'block':'none');}
+function tambahXP(j){xp+=j;if(xp>=100){xp-=100;lv++;alert('NAIK LEVEL! Level '+lv);}}
+function kumpul(){let d=warungLv*20;koin+=d;tambahXP(10);alert('+'+d+' Koin!');upd();}
+function panen(){padi+=50;koin+=20;tambahXP(15);alert('Panen! +50 Padi, +20 Koin');upd();}
+function serang(){hp-=35;if(hp<=0){hp=100;padi+=100;kayu+=5;koin+=50;tambahXP(20);alert('MENANG! +100 Padi, +5 Kayu, +50 Koin');}document.getElementById('hp').innerText=hp;document.getElementById('hPerang').innerText='Darah tikus: '+hp;upd();}
+function upgrade(){if(koin<100||kayu<5){alert('Kurang! Perang dulu!');return}koin-=100;kayu-=5;warungLv++;alert('Warung Lv '+warungLv);upd();}
+function toggleSuara(){suara=!suara;document.getElementById('btnSuara').innerText=suara?'HIDUP':'MATI';document.getElementById('btnSuara').style.background=suara?'#43A047':'#D32F2F';alert(suara?'Suara dihidupkan':'Suara dimatikan');}
+function toggleMode(){gelap=!gelap;document.body.style.background=gelap?'#333':'#E8F5E9';document.getElementById('btnMode').innerText=gelap?'GELAP':'TERANG';}
+function simpanSetting(){let n=document.getElementById('setNama').value.trim();let d=document.getElementById('setDesa').value.trim();if(n)nama=n;if(d)desa=d;upd();alert('Pengaturan disimpan! Nama jadi '+nama);show('home');}
+function logout(){if(confirm('Keluar? Nanti login lagi pake nama baru.'))location.reload();}
+function resetGame(){if(confirm('Yakin hapus semua? Balik ke Level 1, Koin 0!')){koin=0;padi=0;kayu=0;xp=0;lv=1;warungLv=1;upd();alert('Game direset!');show('home');}}
 </script></body></html>
